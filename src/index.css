@@ -1,0 +1,81 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #4f80ff;
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply font-sans antialiased text-slate-900 dark:text-slate-50;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-white shadow-soft ring-1 ring-slate-900/[0.04] dark:bg-ink-900 dark:shadow-none dark:ring-white/[0.06];
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+  .label {
+    @apply text-[13px] font-semibold text-slate-500 dark:text-muted;
+  }
+  .input {
+    @apply w-full rounded-2xl border-0 bg-slate-100 px-4 py-3 text-[15px] text-slate-900 outline-none ring-1 ring-transparent transition placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[var(--accent)] dark:bg-ink-800 dark:text-slate-50 dark:placeholder:text-slate-500 dark:focus:bg-ink-800;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-muted;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Evita desbordes horizontales en móviles: los hijos de grid pueden encogerse */
+.grid > * {
+  min-width: 0;
+}
